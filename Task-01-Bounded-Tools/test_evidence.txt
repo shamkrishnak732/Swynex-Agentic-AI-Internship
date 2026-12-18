@@ -1,0 +1,14 @@
+Working copy: working_practice_data.csv
+Processed 24 cases -> working_output.csv (24/24 matched expected_decision)
+Wrote 3 validation rows -> validation_results.csv
+  
+test_constraint_violations_and_invalid_vs_denied_distinction (test_triage_tools.TestTriageTools.test_constraint_violations_and_invalid_vs_denied_distinction) ... ok
+test_exact_five_field_names_and_working_copy_integrity (test_triage_tools.TestTriageTools.test_exact_five_field_names_and_working_copy_integrity) ... ok
+test_missing_or_empty_inputs_not_silently_replaced (test_triage_tools.TestTriageTools.test_missing_or_empty_inputs_not_silently_replaced) ... ok
+test_normal_inputs_and_all_24_cases (test_triage_tools.TestTriageTools.test_normal_inputs_and_all_24_cases) ... ok
+test_role_does_not_grant_extra_permissions (test_triage_tools.TestTriageTools.test_role_does_not_grant_extra_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK
