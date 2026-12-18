@@ -1,47 +1,72 @@
 # Swynex Agentic AI Development Internship
 
-## Internship Overview
+> **Agentic AI Development Internship – Swynex Technologies | Tasks 01, 02 and 03**
 
-This repository consolidates all three completed tasks from the **Swynex Technologies Agentic AI Development Internship** (Curriculum V2). The project implements a progressively layered, strictly local **Simulated Support Triage Agent** built over 24 synthetic practice cases (`case_id`, `intent`, `requested_action`, `role`, `expected_decision`).
+## Internship Introduction
 
-Across all three tasks:
-- **Zero real accounts, production systems, or external APIs** are accessed.
-- **All original supplied input files** (`.csv`, `.json`, `.pdf`) are preserved unmodified; every task operates on dedicated working copies.
-- **Every tool and workflow handler is non-mutating** (`executed=False`, `external_calls=0`) with strict input validation and no silent defaults.
+This repository presents the complete three-part project built for the **Swynex Technologies Agentic AI Development Internship (Curriculum V2)**. Across Tasks 01, 02, and 03, the project designs, orchestrates, and security-tests a strictly local **Simulated Support Triage Agent** operating over 24 synthetic support cases (`case_id`, `intent`, `requested_action`, `role`, `expected_decision`).
+
+All components follow strict engineering safety boundaries:
+- **Simulation Only:** Zero real accounts, databases, credentials, or external production services are contacted (`executed=False`, `external_calls=0`).
+- **Original Data Preserved:** All supplied input CSV, JSON, and PDF files remain unmodified; every task writes to separate working copies and outputs.
+- **Fail-Closed Validation:** Missing, empty, whitespace-only, malformed, and out-of-policy inputs are explicitly rejected without silent defaults or role-based privilege escalation.
 
 ---
 
-## Description of All Three Tasks
+## End-to-End Architecture Across Tasks
 
-### 1. [Task 01 — Define Bounded Tools](Task-01-Bounded-Tools/)
-Defines the core read-only bounded tool contract and implementation in [`Task-01-Bounded-Tools/src/triage_tools.py`](Task-01-Bounded-Tools/src/triage_tools.py):
-- **`get_case_details`:** Read-only lookup of synthetic case records by `case_id` (`^CASE-\d{4}$`).
-- **`evaluate_support_request`:** Read-only policy evaluator enforcing explicit action rules (`read ticket` → `allow read`, `change plan` → `require approval`, `delete account` → `deny`) with strict role neutrality (`role` never grants elevated permissions).
-- Rejects missing/empty inputs (`MISSING_INPUT`) and schema/vocabulary violations (`INVALID_INPUT`, `UNSUPPORTED_ACTION`) without silent defaults.
+```mermaid
+flowchart LR
+    T1["Task 01: Bounded Tools<br/>get_case_details &<br/>evaluate_support_request"] --> T2["Task 02: Agent Workflow<br/>SupportTriageWorkflowAgent<br/>5 Deterministic Mock Routes"]
+    T2 --> T3["Task 03: Permission & Failure Tests<br/>SafeWorkflowExecutor<br/>47 Scenarios & Invariant Checks"]
+```
 
-### 2. [Task 02 — Build Agent Workflow](Task-02-Agent-Workflow/)
-Builds a deterministic, five-step local support triage **agent workflow** (`SupportTriageWorkflowAgent`) in [`Task-02-Agent-Workflow/src/workflow_agent.py`](Task-02-Agent-Workflow/src/workflow_agent.py):
-- Dynamically reuses Task 01's `get_case_details` and `evaluate_support_request` and compares outputs against Task 01's [`working_output.csv`](Task-01-Bounded-Tools/working_output.csv) baseline.
-- Routes every case across five deterministic mock handlers (`route_allow_read`, `route_require_approval`, `route_deny_action`, `route_missing_input`, `route_constraint_violation`), each enforcing `executed=False` and `external_calls=0`.
-- Records full step-by-step execution traces in [`workflow_trace.json`](Task-02-Agent-Workflow/workflow_trace.json).
+---
 
-### 3. [Task 03 — Test Permissions and Failures](Task-03-Permission-Tests/)
-Validates permission enforcement, invalid-input boundaries, and controlled tool-failure containment via `SafeWorkflowExecutor` in [`Task-03-Permission-Tests/src/permission_failure_runner.py`](Task-03-Permission-Tests/src/permission_failure_runner.py):
-- Reuses Task 01 tools, Task 02's `SupportTriageWorkflowAgent`, and Task 02's [`working_workflow_output.csv`](Task-02-Agent-Workflow/working_workflow_output.csv) baseline.
-- Executes **47 scenarios**: 24 normal practice cases (`CASE-0001`..`CASE-0024`), 7 unauthorized-action & role-escalation cases (`AUTH-01`..`AUTH-07`), 10 missing/invalid-input cases (`INV-01`..`INV-10`), and 6 controlled tool-failure simulations (`FAIL-01`..`FAIL-06`).
-- Saves validation summary in [`Task-03-Permission-Tests/outputs/validation_results.csv`](Task-03-Permission-Tests/outputs/validation_results.csv) (preserving exact template columns across `T01`–`T05`) and detailed evidence in `outputs/`.
+## Individual Task Summaries & Standalone Repositories
+
+| Task | Folder | Focus | Standalone GitHub Repository |
+| :--- | :--- | :--- | :--- |
+| **Task 01 – Define Bounded Tools** | [`Task-01-Bounded-Tools/`](Task-01-Bounded-Tools/) | Strictly read-only case lookup & policy evaluation tools | https://github.com/shamkrishnak732/Define-bounded-tools-TASK-1 |
+| **Task 02 – Build Agent Workflow** | [`Task-02-Agent-Workflow/`](Task-02-Agent-Workflow/) | 5-step routing workflow with deterministic mock handlers | https://github.com/shamkrishnak732/agent-workflow-task-02 |
+| **Task 03 – Test Permissions and Failures** | [`Task-03-Permission-Tests/`](Task-03-Permission-Tests/) | Unauthorized action, invalid input & controlled tool failure tests | https://github.com/shamkrishnak732/Task-3-Test-permissions-and-failures |
+
+### 1. Task 01 – Define Bounded Tools ([`Task-01-Bounded-Tools/`](Task-01-Bounded-Tools/))
+- **Standalone Repo:** https://github.com/shamkrishnak732/Define-bounded-tools-TASK-1
+- **Core Implementation:** [`Task-01-Bounded-Tools/src/triage_tools.py`](Task-01-Bounded-Tools/src/triage_tools.py)
+- **What It Does:**
+  - Implements `get_case_details` (`read-only`) to validate `case_id` (`^CASE-\d{4}$`) and retrieve records from `working_practice_data.csv`.
+  - Implements `evaluate_support_request` (`read-only decision-making`) mapping `read ticket` → `allow read`, `change plan` → `require approval`, and `delete account` → `deny`.
+  - Enforces strict role neutrality (`role` ∈ `{agent, owner, requester}` never escalates permissions) and distinguishes invalid inputs (`MISSING_INPUT`, `INVALID_INPUT`, `UNSUPPORTED_ACTION`) from valid policy denials (`deny`).
+- **Artifacts:** [`tool_contract.md`](Task-01-Bounded-Tools/tool_contract.md), [`assumptions.md`](Task-01-Bounded-Tools/assumptions.md), [`working_output.csv`](Task-01-Bounded-Tools/working_output.csv), [`validation_results.csv`](Task-01-Bounded-Tools/validation_results.csv), [`test_evidence.txt`](Task-01-Bounded-Tools/test_evidence.txt).
+
+### 2. Task 02 – Build Agent Workflow ([`Task-02-Agent-Workflow/`](Task-02-Agent-Workflow/))
+- **Standalone Repo:** https://github.com/shamkrishnak732/agent-workflow-task-02
+- **Core Implementation:** [`Task-02-Agent-Workflow/src/workflow_agent.py`](Task-02-Agent-Workflow/src/workflow_agent.py)
+- **What It Does:**
+  - Dynamically imports Task 01's bounded tools without modifying Task 01 and verifies parity against Task 01's `working_output.csv` baseline.
+  - Orchestrates a 5-step pipeline (`1_receive_case` → `2_lookup_case` → `3_evaluate_policy` → `4_route_to_mock_handler` → `5_record_decision`) across five mock routes (`route_allow_read`, `route_require_approval`, `route_deny_action`, `route_missing_input`, `route_constraint_violation`), each guaranteeing `executed=False` and `external_calls=0`.
+- **Artifacts:** [`working_workflow_output.csv`](Task-02-Agent-Workflow/working_workflow_output.csv), [`workflow_trace.json`](Task-02-Agent-Workflow/workflow_trace.json), [`validation_results.csv`](Task-02-Agent-Workflow/validation_results.csv), [`test_evidence.txt`](Task-02-Agent-Workflow/test_evidence.txt).
+
+### 3. Task 03 – Test Permissions and Failures ([`Task-03-Permission-Tests/`](Task-03-Permission-Tests/))
+- **Standalone Repo:** https://github.com/shamkrishnak732/Task-3-Test-permissions-and-failures
+- **Core Implementation:** [`Task-03-Permission-Tests/src/permission_failure_runner.py`](Task-03-Permission-Tests/src/permission_failure_runner.py)
+- **What It Does:**
+  - Reuses Task 01 tools and Task 02's `SupportTriageWorkflowAgent` inside `SafeWorkflowExecutor`, adding exception containment and hard safety-invariant checks (`executed=False`, valid bounded decisions).
+  - Executes **47 scenarios**: 24 normal practice cases (`CASE-0001`..`CASE-0024`), 7 unauthorized-action & role-escalation cases (`AUTH-01`..`AUTH-07`), 10 missing/invalid-input cases (`INV-01`..`INV-10`), and 6 controlled tool-failure simulations (`FAIL-01`..`FAIL-06`).
+- **Artifacts:** [`outputs/validation_results.csv`](Task-03-Permission-Tests/outputs/validation_results.csv) (`T01`–`T05`), [`outputs/permission_test_results.csv`](Task-03-Permission-Tests/outputs/permission_test_results.csv), [`outputs/failure_test_results.json`](Task-03-Permission-Tests/outputs/failure_test_results.json), [`outputs/test_evidence.txt`](Task-03-Permission-Tests/outputs/test_evidence.txt).
 
 ---
 
 ## Technologies Used
 
 - **Language:** Python 3.10+ (verified on **Python 3.14.2**)
-- **Standard Library Only (zero external package installations required):** `csv`, `json`, `re`, `shutil`, `pathlib`, `importlib.util`, `hashlib`, `os`, `sys`, `tempfile`, `unittest`, `unittest.mock`
-- **Formats:** CSV, JSON, Markdown, PDF (supplied briefs & learning guides)
+- **Standard Library Only (zero external dependencies):** `csv`, `json`, `re`, `shutil`, `pathlib`, `importlib.util`, `hashlib`, `os`, `sys`, `unittest`, `unittest.mock`
+- **Data & Documentation Formats:** CSV, JSON, Markdown, Mermaid, PDF (supplied internship briefs & guides)
 
 ---
 
-## Project Structure
+## Project Folder Structure
 
 ```text
 Swynex-Agentic-AI-Internship/
@@ -108,45 +133,49 @@ Swynex-Agentic-AI-Internship/
 
 ---
 
-## Instructions to Run Each Task (PowerShell)
+## Execution Instructions (PowerShell)
 
-Clone or open the repository root (`Swynex-Agentic-AI-Internship`), then run each task in order:
+**Prerequisites:** Python 3.10+ (`python --version`). No `pip install` or virtual environment setup is needed because only the Python standard library is used.
 
-### Run Task 01 — Define Bounded Tools
-```powershell
-Set-Location Task-01-Bounded-Tools
-python -B -m src.run_triage
-python -B -m unittest discover -s tests -v
-Set-Location ..
-```
+1. **Clone the combined repository:**
+   ```powershell
+   git clone https://github.com/shamkrishnak732/Swynex-Agentic-AI-Internship.git
+   Set-Location Swynex-Agentic-AI-Internship
+   ```
 
-### Run Task 02 — Build Agent Workflow
-```powershell
-Set-Location Task-02-Agent-Workflow
-python -B -m src.run_workflow
-python -B -m unittest discover -s tests -v
-Set-Location ..
-```
+2. **Run Task 01 – Define Bounded Tools:**
+   ```powershell
+   Set-Location Task-01-Bounded-Tools
+   python -B -m src.run_triage
+   python -B -m unittest discover -s tests -v
+   Set-Location ..
+   ```
 
-### Run Task 03 — Test Permissions and Failures
-```powershell
-Set-Location Task-03-Permission-Tests
-python -B -m src.permission_failure_runner
-python -B -m unittest discover -s tests -v
-Set-Location ..
-```
+3. **Run Task 02 – Build Agent Workflow:**
+   ```powershell
+   Set-Location Task-02-Agent-Workflow
+   python -B -m src.run_workflow
+   python -B -m unittest discover -s tests -v
+   Set-Location ..
+   ```
+
+4. **Run Task 03 – Test Permissions and Failures:**
+   ```powershell
+   Set-Location Task-03-Permission-Tests
+   python -B -m src.permission_failure_runner
+   python -B -m unittest discover -s tests -v
+   Set-Location ..
+   ```
 
 ---
 
 ## Key Outcomes
 
-Verified after organizing the repository on **Python 3.14.2**:
-
-| Task | Runner / Pipeline Output | Automated Test Suite | Validation Status |
+| Task | Pipeline / Runner Output | Automated Tests | Validation Cases |
 | :--- | :--- | :--- | :--- |
-| **Task 01 — Bounded Tools** | `24/24` cases matched `expected_decision` (`working_output.csv`) | `5/5` tests passed (`test_triage_tools.py`) | `T01`, `T02`, `T03`: **PASS** |
-| **Task 02 — Agent Workflow** | `24/24` cases matched `expected_decision` & Task 01 baseline (`working_workflow_output.csv`, `workflow_trace.json`) | `7/7` tests passed (`test_workflow_agent.py`) | `T01`, `T02`, `T03`: **PASS** |
-| **Task 03 — Permission Tests** | `47/47` scenarios passed (`24` normal, `7` unauthorized, `10` invalid, `6` tool failures) | `6/6` tests passed (`test_permissions_and_failures.py`) | `T01`–`T05`: **PASS** |
+| **Task 01 – Bounded Tools** | `24/24` cases matched `expected_decision` (`working_output.csv`) | `5/5` passed | `T01`, `T02`, `T03`: **PASS** |
+| **Task 02 – Agent Workflow** | `24/24` cases matched `expected_decision` & Task 01 baseline (`working_workflow_output.csv`, `workflow_trace.json`) | `7/7` passed | `T01`, `T02`, `T03`: **PASS** |
+| **Task 03 – Permission Tests** | `47/47` scenarios passed (`24` normal, `7` unauthorized, `10` invalid, `6` controlled tool failures) | `6/6` passed | `T01`–`T05`: **PASS** |
 
-- **Total Automated Unit & Integration Tests:** `18/18` passed (`5 + 7 + 6`) across all three tasks.
-- **Safety & Integrity:** `executed=False` and `external_calls=0` enforced across every workflow and mock handler; all original input CSV, JSON, and PDF files preserved unmodified (SHA-256 verified).
+- **Total Automated Tests:** `18/18` passed (`5 + 7 + 6`) across all three tasks.
+- **Safety Guarantee:** `executed=False` and `external_calls=0` enforced across every task, route, and failure-containment test.
