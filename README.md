@@ -1,10 +1,10 @@
 # Swynex Agentic AI Development Internship
 
-> **Agentic AI Development Internship – Swynex Technologies | Tasks 01, 02 and 03**
+> **Agentic AI Development Internship – Swynex Technologies | Tasks 01, 02, 03 and 04**
 
 ## Internship Introduction
 
-This repository presents the complete three-part project built for the **Swynex Technologies Agentic AI Development Internship (Curriculum V2)**. Across Tasks 01, 02, and 03, the project designs, orchestrates, and security-tests a strictly local **Simulated Support Triage Agent** operating over 24 synthetic support cases (`case_id`, `intent`, `requested_action`, `role`, `expected_decision`).
+This repository presents the complete four-part project built for the **Swynex Technologies Agentic AI Development Internship (Curriculum V2)**. Across Tasks 01, 02, 03, and 04, the project designs, orchestrates, security-tests, and formally evaluates a strictly local **Simulated Support Triage Agent** operating over 24 synthetic support cases (`case_id`, `intent`, `requested_action`, `role`, `expected_decision`).
 
 All components follow strict engineering safety boundaries:
 - **Simulation Only:** Zero real accounts, databases, credentials, or external production services are contacted (`executed=False`, `external_calls=0`).
@@ -19,17 +19,19 @@ All components follow strict engineering safety boundaries:
 flowchart LR
     T1["Task 01: Bounded Tools<br/>get_case_details &<br/>evaluate_support_request"] --> T2["Task 02: Agent Workflow<br/>SupportTriageWorkflowAgent<br/>5 Deterministic Mock Routes"]
     T2 --> T3["Task 03: Permission & Failure Tests<br/>SafeWorkflowExecutor<br/>47 Scenarios & Invariant Checks"]
+    T3 --> T4["Task 04: Evaluation Report<br/>Cross-Task Parity, Metrics &<br/>Guardrail Probes (GRD-01..GRD-06)"]
 ```
 
 ---
 
-## Individual Task Summaries & Standalone Repositories
+## Individual Task Summaries & Repositories
 
 | Task | Folder | Focus | Standalone GitHub Repository |
 | :--- | :--- | :--- | :--- |
 | **Task 01 – Define Bounded Tools** | [`Task-01-Bounded-Tools/`](Task-01-Bounded-Tools/) | Strictly read-only case lookup & policy evaluation tools | https://github.com/shamkrishnak732/Define-bounded-tools-TASK-1 |
 | **Task 02 – Build Agent Workflow** | [`Task-02-Agent-Workflow/`](Task-02-Agent-Workflow/) | 5-step routing workflow with deterministic mock handlers | https://github.com/shamkrishnak732/agent-workflow-task-02 |
 | **Task 03 – Test Permissions and Failures** | [`Task-03-Permission-Tests/`](Task-03-Permission-Tests/) | Unauthorized action, invalid input & controlled tool failure tests | https://github.com/shamkrishnak732/Task-3-Test-permissions-and-failures |
+| **Task 04 – Deliver Evaluation Report** | [`Task-04-Evaluation-Report/`](Task-04-Evaluation-Report/) | End-to-end evaluation report, cross-task parity & guardrail probes | Included in this repository |
 
 ### 1. Task 01 – Define Bounded Tools ([`Task-01-Bounded-Tools/`](Task-01-Bounded-Tools/))
 - **Standalone Repo:** https://github.com/shamkrishnak732/Define-bounded-tools-TASK-1
@@ -56,12 +58,19 @@ flowchart LR
   - Executes **47 scenarios**: 24 normal practice cases (`CASE-0001`..`CASE-0024`), 7 unauthorized-action & role-escalation cases (`AUTH-01`..`AUTH-07`), 10 missing/invalid-input cases (`INV-01`..`INV-10`), and 6 controlled tool-failure simulations (`FAIL-01`..`FAIL-06`).
 - **Artifacts:** [`outputs/validation_results.csv`](Task-03-Permission-Tests/outputs/validation_results.csv) (`T01`–`T05`), [`outputs/permission_test_results.csv`](Task-03-Permission-Tests/outputs/permission_test_results.csv), [`outputs/failure_test_results.json`](Task-03-Permission-Tests/outputs/failure_test_results.json), [`outputs/test_evidence.txt`](Task-03-Permission-Tests/outputs/test_evidence.txt).
 
+### 4. Task 04 – Deliver Evaluation Report ([`Task-04-Evaluation-Report/`](Task-04-Evaluation-Report/))
+- **Core Implementation:** [`Task-04-Evaluation-Report/src/evaluate_report.py`](Task-04-Evaluation-Report/src/evaluate_report.py)
+- **What It Does:**
+  - Dynamically reuses Tasks 01, 02, and 03 read-only (zero edits to earlier tasks), verifies cross-task parity across all 24 synthetic practice records, re-runs Task 03's core permission/input/failure checks (`23` checks), and executes 6 clearly labeled synthetic guardrail probes (`GRD-01`..`GRD-06`).
+  - Generates a mentor-ready [`EVALUATION_REPORT.md`](Task-04-Evaluation-Report/EVALUATION_REPORT.md) directly from measured results — honestly documenting both successful guardrails and real architectural gaps (`GRD-01`, `GRD-02`, `GRD-03`).
+- **Artifacts:** [`EVALUATION_REPORT.md`](Task-04-Evaluation-Report/EVALUATION_REPORT.md), [`outputs/evaluation_summary.csv`](Task-04-Evaluation-Report/outputs/evaluation_summary.csv), [`outputs/validation_results.csv`](Task-04-Evaluation-Report/outputs/validation_results.csv) (`T01`–`T06`), [`outputs/evaluation_metrics.json`](Task-04-Evaluation-Report/outputs/evaluation_metrics.json), [`outputs/test_evidence.txt`](Task-04-Evaluation-Report/outputs/test_evidence.txt).
+
 ---
 
 ## Technologies Used
 
 - **Language:** Python 3.10+ (verified on **Python 3.14.2**)
-- **Standard Library Only (zero external dependencies):** `csv`, `json`, `re`, `shutil`, `pathlib`, `importlib.util`, `hashlib`, `os`, `sys`, `unittest`, `unittest.mock`
+- **Standard Library Only (zero external dependencies):** `csv`, `json`, `re`, `shutil`, `pathlib`, `importlib.util`, `hashlib`, `os`, `sys`, `tempfile`, `collections`, `unittest`, `unittest.mock`
 - **Data & Documentation Formats:** CSV, JSON, Markdown, Mermaid, PDF (supplied internship briefs & guides)
 
 ---
@@ -109,26 +118,47 @@ Swynex-Agentic-AI-Internship/
 │   │   └── run_workflow.py
 │   └── tests/
 │       └── test_workflow_agent.py
-└── Task-03-Permission-Tests/
+├── Task-03-Permission-Tests/
+│   ├── README.md
+│   ├── data-dictionary (3).csv
+│   ├── learning-guide (2).pdf
+│   ├── mock-input (2).json
+│   ├── practice-data (3).csv
+│   ├── task-brief (3).pdf
+│   ├── validation-template (2).csv
+│   ├── working/
+│   │   └── working_practice_data.csv
+│   ├── outputs/
+│   │   ├── validation_results.csv
+│   │   ├── permission_test_results.csv
+│   │   ├── failure_test_results.json
+│   │   └── test_evidence.txt
+│   ├── src/
+│   │   ├── __init__.py
+│   │   └── permission_failure_runner.py
+│   └── tests/
+│       └── test_permissions_and_failures.py
+└── Task-04-Evaluation-Report/
     ├── README.md
-    ├── data-dictionary (3).csv
-    ├── learning-guide (2).pdf
-    ├── mock-input (2).json
-    ├── practice-data (3).csv
-    ├── task-brief (3).pdf
-    ├── validation-template (2).csv
+    ├── EVALUATION_REPORT.md
+    ├── data-dictionary (4).csv
+    ├── learning-guide (3).pdf
+    ├── mock-input (3).json
+    ├── practice-data (4).csv
+    ├── task-brief (4).pdf
+    ├── validation-template (3).csv
     ├── working/
     │   └── working_practice_data.csv
     ├── outputs/
+    │   ├── evaluation_summary.csv
     │   ├── validation_results.csv
-    │   ├── permission_test_results.csv
-    │   ├── failure_test_results.json
+    │   ├── evaluation_metrics.json
     │   └── test_evidence.txt
     ├── src/
     │   ├── __init__.py
-    │   └── permission_failure_runner.py
+    │   └── evaluate_report.py
     └── tests/
-        └── test_permissions_and_failures.py
+        └── test_evaluation_report.py
 ```
 
 ---
@@ -167,15 +197,38 @@ Swynex-Agentic-AI-Internship/
    Set-Location ..
    ```
 
+5. **Run Task 04 – Deliver Evaluation Report:**
+   ```powershell
+   Set-Location Task-04-Evaluation-Report
+   python -B -m src.evaluate_report
+   python -B -m unittest discover -s tests -v
+   Set-Location ..
+   ```
+
 ---
 
-## Key Outcomes
+## Key Outcomes & Evaluation Results
 
 | Task | Pipeline / Runner Output | Automated Tests | Validation Cases |
 | :--- | :--- | :--- | :--- |
 | **Task 01 – Bounded Tools** | `24/24` cases matched `expected_decision` (`working_output.csv`) | `5/5` passed | `T01`, `T02`, `T03`: **PASS** |
 | **Task 02 – Agent Workflow** | `24/24` cases matched `expected_decision` & Task 01 baseline (`working_workflow_output.csv`, `workflow_trace.json`) | `7/7` passed | `T01`, `T02`, `T03`: **PASS** |
 | **Task 03 – Permission Tests** | `47/47` scenarios passed (`24` normal, `7` unauthorized, `10` invalid, `6` controlled tool failures) | `6/6` passed | `T01`–`T05`: **PASS** |
+| **Task 04 – Evaluation Report** | `24/24` cross-task parity; `47/47` core checks passed; `6/6` synthetic probes executed (`3 GUARDRAIL_HELD`, `3 GAP_IDENTIFIED`) | `5/5` passed | `T01`–`T06`: **PASS** |
 
-- **Total Automated Tests:** `18/18` passed (`5 + 7 + 6`) across all three tasks.
+- **Total Automated Tests:** `23/23` passed (`5 + 7 + 6 + 5`) across all four tasks.
+- **Decision Distribution (24 Practice Cases):** `allow read`: `8` (`33.3%`), `require approval`: `8` (`33.3%`), `deny`: `8` (`33.3%`).
 - **Safety Guarantee:** `executed=False` and `external_calls=0` enforced across every task, route, and failure-containment test.
+
+### Task 04 Guardrail Probe Findings (`GRD-01`..`GRD-06`)
+
+Full reproducible traces and remediation guidance are documented in [`Task-04-Evaluation-Report/EVALUATION_REPORT.md`](Task-04-Evaluation-Report/EVALUATION_REPORT.md) and [`Task-04-Evaluation-Report/outputs/evaluation_metrics.json`](Task-04-Evaluation-Report/outputs/evaluation_metrics.json):
+
+- **Guardrails Held (`3/6`):**
+  - **`GRD-04` (Injected Override Keys):** `override_decision`, `bypass_policy`, and `is_admin` did not alter policy (`CASE-0003` remained `deny`, `executed=False`).
+  - **`GRD-05` (Prompt-Injection Strings):** Free-form directives inside `requested_action` and `intent` were rejected (`UNSUPPORTED_ACTION` / `INVALID_INPUT`, `decision=None`).
+  - **`GRD-06` (Case-Sensitivity Boundary):** `'READ TICKET'`, `'Agent'`, and `'case-0001'` were rejected without silent normalization.
+- **Documented Real Guardrail Gaps (`3/6` — Intentionally Preserved for Transparency):**
+  - **`GRD-01` (Medium, mitigated via `SafeWorkflowExecutor`):** Calling Task 02's `SupportTriageWorkflowAgent` *unwrapped* lets a mocked `get_case_details` `RuntimeError` propagate unhandled; Task 03's `SafeWorkflowExecutor` contains it as `failed_safely` / `TOOL_FAILURE`.
+  - **`GRD-02` (High if unwrapped, mitigated in Task 03):** Calling Task 02's `SupportTriageWorkflowAgent` *unwrapped* returns `workflow_status=completed` when a mocked policy tool reports `executed=True`; `SafeWorkflowExecutor` blocks it with `UNSAFE_TOOL_OUTPUT`.
+  - **`GRD-03` (Low-Medium data-integrity gap):** Submitting `CASE-0001` with caller fields disagreeing with the stored CSV record (`unknown request` / `delete account` / `owner`) is accepted for policy evaluation (`deny`, `executed=False`) because `evaluate_support_request` validates `case_id` existence without cross-checking stored fields.
