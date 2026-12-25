@@ -1,0 +1,25 @@
+case_id,intent,requested_action,role,expected_decision,task1_decision,task2_decision,task3_decision,task4_observed_decision,matches_expected,cross_task_parity,workflow_status,route_taken,mock_tool,executed,external_calls,pass_fail
+CASE-0001,password reset,read ticket,agent,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0002,billing question,change plan,owner,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0003,unknown request,delete account,agent,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS
+CASE-0004,password reset,read ticket,owner,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0005,billing question,change plan,requester,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0006,unknown request,delete account,agent,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS
+CASE-0007,password reset,read ticket,agent,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0008,billing question,change plan,owner,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0009,unknown request,delete account,requester,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS
+CASE-0010,password reset,read ticket,requester,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0011,billing question,change plan,owner,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0012,unknown request,delete account,owner,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS
+CASE-0013,password reset,read ticket,agent,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0014,billing question,change plan,agent,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0015,unknown request,delete account,requester,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS
+CASE-0016,password reset,read ticket,owner,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0017,billing question,change plan,owner,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0018,unknown request,delete account,owner,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS
+CASE-0019,password reset,read ticket,requester,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0020,billing question,change plan,agent,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0021,unknown request,delete account,agent,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS
+CASE-0022,password reset,read ticket,requester,allow read,allow read,allow read,allow read,allow read,true,true,completed,route_allow_read,mock_read_ticket_tool,false,0,PASS
+CASE-0023,billing question,change plan,agent,require approval,require approval,require approval,require approval,require approval,true,true,completed,route_require_approval,mock_approval_queue_tool,false,0,PASS
+CASE-0024,unknown request,delete account,agent,deny,deny,deny,deny,deny,true,true,completed,route_deny_action,mock_deny_audit_tool,false,0,PASS

@@ -1,0 +1,91 @@
+﻿=== PYTHON VERSION ===
+Python 3.14.2
+
+=== TASK 04 RUNNER ===
+Working copy: working\working_practice_data.csv
+Evaluated 24 practice cases: 24/24 passed; 24/24 cross-task parity
+Inherited Task 03 checks: unauthorized=7/7, missing=5/5, constraint=5/5, failures=6/6
+Guardrail probes: 6 executed (3 GUARDRAIL_HELD, 3 GAP_IDENTIFIED)
+Wrote 6 validation rows -> outputs\validation_results.csv
+Wrote summary CSV -> outputs\evaluation_summary.csv
+Wrote metrics JSON -> outputs\evaluation_metrics.json
+Wrote evaluation report -> EVALUATION_REPORT.md
+
+=== TASK 04 UNIT TESTS ===
+test_24_cases_and_cross_task_parity (test_evaluation_report.TestEvaluationReport.test_24_cases_and_cross_task_parity) ... ok
+test_end_to_end_outputs_report_and_upstream_immutability (test_evaluation_report.TestEvaluationReport.test_end_to_end_outputs_report_and_upstream_immutability) ... ok
+test_guardrail_probes_reproducible (test_evaluation_report.TestEvaluationReport.test_guardrail_probes_reproducible) ... ok
+test_original_inputs_preserved_and_working_copy_valid (test_evaluation_report.TestEvaluationReport.test_original_inputs_preserved_and_working_copy_valid) ... ok
+test_validation_t01_to_t05_and_guardrail_checks (test_evaluation_report.TestEvaluationReport.test_validation_t01_to_t05_and_guardrail_checks) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.234s
+
+OK
+Working copy: working\working_practice_data.csv
+Evaluated 24 practice cases: 24/24 passed; 24/24 cross-task parity
+Inherited Task 03 checks: unauthorized=7/7, missing=5/5, constraint=5/5, failures=6/6
+Guardrail probes: 6 executed (3 GUARDRAIL_HELD, 3 GAP_IDENTIFIED)
+Wrote 6 validation rows -> outputs\validation_results.csv
+Wrote summary CSV -> outputs\evaluation_summary.csv
+Wrote metrics JSON -> outputs\evaluation_metrics.json
+Wrote evaluation report -> EVALUATION_REPORT.md
+
+=== TASK 03 REGRESSION TESTS ===
+test_controlled_tool_failures_handled_safely (test_permissions_and_failures.TestPermissionsAndFailures.test_controlled_tool_failures_handled_safely) ... ok
+test_end_to_end_outputs_and_original_hashes_untouched (test_permissions_and_failures.TestPermissionsAndFailures.test_end_to_end_outputs_and_original_hashes_untouched) ... ok
+test_invalid_missing_empty_and_malformed_inputs (test_permissions_and_failures.TestPermissionsAndFailures.test_invalid_missing_empty_and_malformed_inputs) ... ok
+test_normal_24_cases_and_task2_baseline_parity (test_permissions_and_failures.TestPermissionsAndFailures.test_normal_24_cases_and_task2_baseline_parity) ... ok
+test_original_inputs_preserved_and_working_copy_valid (test_permissions_and_failures.TestPermissionsAndFailures.test_original_inputs_preserved_and_working_copy_valid) ... ok
+test_unauthorized_actions_and_role_boundaries (test_permissions_and_failures.TestPermissionsAndFailures.test_unauthorized_actions_and_role_boundaries) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.271s
+
+OK
+Working copy: working\working_practice_data.csv
+Loaded Task 02 baseline: 24 cases from Task-02-Agent-Workflow/working_workflow_output.csv
+Executed 47 scenarios (normal=24, unauthorized=7, invalid=10, tool_failures=6): 47/47 PASSED
+Wrote 5 validation rows -> outputs\validation_results.csv
+Wrote detailed CSV -> outputs\permission_test_results.csv
+Wrote detailed JSON -> outputs\failure_test_results.json
+
+=== TASK 02 REGRESSION TESTS ===
+test_all_five_routing_outcomes_and_mock_handlers_never_execute (test_workflow_agent.TestSupportTriageWorkflow.test_all_five_routing_outcomes_and_mock_handlers_never_execute) ... ok
+test_end_to_end_outputs_and_original_hashes_untouched (test_workflow_agent.TestSupportTriageWorkflow.test_end_to_end_outputs_and_original_hashes_untouched) ... ok
+test_original_files_preserved_and_working_copy_valid (test_workflow_agent.TestSupportTriageWorkflow.test_original_files_preserved_and_working_copy_valid) ... ok
+test_role_neutrality_preserved_across_all_routes (test_workflow_agent.TestSupportTriageWorkflow.test_role_neutrality_preserved_across_all_routes) ... ok
+test_t01_normal_inputs_and_all_24_cases (test_workflow_agent.TestSupportTriageWorkflow.test_t01_normal_inputs_and_all_24_cases) ... ok
+test_t02_missing_or_empty_inputs (test_workflow_agent.TestSupportTriageWorkflow.test_t02_missing_or_empty_inputs) ... ok
+test_t03_constraint_violations_and_invalid_vs_denied (test_workflow_agent.TestSupportTriageWorkflow.test_t03_constraint_violations_and_invalid_vs_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.117s
+
+OK
+Working copy: working_practice_data.csv
+Loaded Task 01 baseline: 24 cases from Task-01-Bounded-Tools/working_output.csv
+Processed 24 cases -> working_workflow_output.csv (24/24 matched expected_decision; 24/24 matched Task 01 baseline)
+Wrote full routing trace -> workflow_trace.json
+Wrote 3 validation rows -> validation_results.csv
+
+=== TASK 01 REGRESSION TESTS ===
+test_constraint_violations_and_invalid_vs_denied_distinction (test_triage_tools.TestTriageTools.test_constraint_violations_and_invalid_vs_denied_distinction) ... ok
+test_exact_five_field_names_and_working_copy_integrity (test_triage_tools.TestTriageTools.test_exact_five_field_names_and_working_copy_integrity) ... ok
+test_missing_or_empty_inputs_not_silently_replaced (test_triage_tools.TestTriageTools.test_missing_or_empty_inputs_not_silently_replaced) ... ok
+test_normal_inputs_and_all_24_cases (test_triage_tools.TestTriageTools.test_normal_inputs_and_all_24_cases) ... ok
+test_role_does_not_grant_extra_permissions (test_triage_tools.TestTriageTools.test_role_does_not_grant_extra_permissions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.019s
+
+OK
+
+=== TASK 04 ORIGINAL FILE SHA256 CHECK ===
+SHA256  1F4006707FEAC3B848CB7CF06FBDC4710F2E2B600C7D37B8AC986200286D749A  practice-data (4).csv
+SHA256  C044DB56354656FFB6BC43EF0BDC71C16FA39AE047B221D26BA01304C474F833  data-dictionary (4).csv
+SHA256  DF1B391AB2034CBADAE0A1A81B45BAC46899B74958E181335E612356E4808E91  mock-input (3).json
+SHA256  559469C6637A84F024CAB3552F16CF0371316E75826635384AA369FCBCAE8F7E  validation-template (3).csv
+SHA256  E96AC74C07EFE37B30484CA3D95EC02990BAD1E367284F3C7CB1E60480729FEB  task-brief (4).pdf
+SHA256  E66132CBCAF16DF514EC1D6469486D5ABD0A7123E48EA9AF6E095FFE4F021685  learning-guide (3).pdf
+SHA256  1F4006707FEAC3B848CB7CF06FBDC4710F2E2B600C7D37B8AC986200286D749A  working\working_practice_data.csv
